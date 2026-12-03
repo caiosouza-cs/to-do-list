@@ -1,0 +1,44 @@
+.chamada {
+  margin-top: 5rem;
+}
+
+.chamada-titulo {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #444;
+  font-size: 4rem;
+}
+
+.chamada-banner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+
+.img{
+  background-color: #aaa;
+  height: 400px;
+  border-radius: 4px;
+}
+
+#register {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.planos {
+  margin-top: 10rem;
+  background: #444;
+  padding: 10rem 0px;
+}
+
+.planos-conteudo {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+
+.planos-titulo {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', Geneva, Verdana, sans-serif;
+  font-size: 3rem;
+  color: #f1f1f1;
+}
