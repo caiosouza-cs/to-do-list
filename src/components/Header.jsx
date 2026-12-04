@@ -2,6 +2,7 @@ import TasklyLogo from '../../public/icons/tasklyLogo';
 import React from 'react';
 import '../css/header.css';
 import { Link } from 'react-router-dom';
+import { Button } from './ui/button';
 const Header = () => {
   return (
     <header>
@@ -10,19 +11,23 @@ const Header = () => {
         <nav>
           <ul className="menu">
             <li>
-              <Link to="/">
+              <Link to="/" className="links">
                 <span>Home</span>
               </Link>
             </li>
             <li>
-              <Link to="login">
+              <Link to="login" className="links">
                 <span>Login</span>
               </Link>
             </li>
             <li>
-              <Link to="register" id="register">
+              <Button
+                size="lg"
+                className="py-2 px-6 ml-5"
+                render={<a href="/register" />}
+              >
                 Cadastre-se
-              </Link>
+              </Button>
             </li>
           </ul>
         </nav>

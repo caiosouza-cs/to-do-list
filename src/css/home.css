@@ -42,3 +42,9 @@
   font-size: 3rem;
   color: #f1f1f1;
 }
+
+.chamada-conteudo {
+  display: inline-block;
+  justify-content: space-between;
+ 
+}

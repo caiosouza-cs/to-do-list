@@ -4,7 +4,7 @@ import TasklyLogo from '../../public/icons/tasklyLogo';
 const Footer = () => {
   return (
     <div className="footer">
-      <footer className="container grid">
+      <footer className="container flex justify-between">
         <TasklyLogo />
         <p>&#169; todos os direitos reservados</p>
       </footer>

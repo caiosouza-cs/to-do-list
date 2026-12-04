@@ -7,10 +7,10 @@ let usuarios = 5000;
 const Home = () => {
   return (
     <>
-      <main className="chamada">
+      <main className="chamada animate-in fade-in slide-in-from-bottom-6 duration-700">
         <div className="container">
           <div className="chamada-banner">
-            <div>
+            <div className="chamada-conteudo">
               <h1 className="chamada-titulo">Organize-se com Taskly!</h1>
               <p>
                 Mais de {usuarios} usuários fazem parte da Taskly. Organize suas
@@ -24,7 +24,7 @@ const Home = () => {
           </div>
         </div>
       </main>
-      <section className="planos">
+      <section className="planos ">
         <div className="container">
           <div className="planos-conteudo">
             <div className="img"></div>
