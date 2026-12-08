@@ -28,7 +28,7 @@ const Home = () => {
               </Link>
             </div>
             <div className="img">
-              <img src="../public/icons/image.png" alt="" />
+              <img src={`${import.meta.env.BASE_URL}icons/image.png`} alt="" />
             </div>
           </div>
         </div>
@@ -37,7 +37,7 @@ const Home = () => {
         <div className="container">
           <div className="planos-conteudo">
             <div>
-              <img src="../public/icons/image3.png" alt="" />
+              <img src={`${import.meta.env.BASE_URL}icons/image3.png`} alt="" />
             </div>
             <div>
               <h1 className="planos-titulo text-4xl font-bold">
