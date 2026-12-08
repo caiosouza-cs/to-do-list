@@ -12,27 +12,40 @@ const Home = () => {
         <div className="container">
           <div className="chamada-banner">
             <div className="chamada-conteudo relative">
-              <h1 className="chamada-titulo text-sm/15 mb-5">
+              <h1 className="chamada-titulo text-sm/15 mb-5 font-bold">
                 Organize-se com Taskly!
               </h1>
               <p className="mt-10">
                 Mais de {usuarios} usuários fazem parte da Taskly. Organize suas
                 tarefas da universidade e do trabalho de forma simples
               </p>
-              <Link to="register" id="register" className="absolute bottom-4">
+              <Link
+                to="register"
+                id="register"
+                className="absolute bottom-4 font-bold"
+              >
                 Cadastre-se
               </Link>
             </div>
-            <div className="img"></div>
+            <div className="img">
+              <img src="../public/icons/image.png" alt="" />
+            </div>
           </div>
         </div>
       </main>
       <section className="planos ">
         <div className="container">
           <div className="planos-conteudo">
-            <div className="img"></div>
             <div>
-              <h1 className="planos-titulo">Veja alguns de nossos planos</h1>
+              <img src="../public/icons/image3.png" alt="" />
+            </div>
+            <div>
+              <h1 className="planos-titulo text-4xl font-bold">
+                Taskly. Seu app de tarefas curtas
+              </h1>
+              <p className="text-[#BACBE2] font-bold mt-12">
+                Desenvolvido por Caio Souza dos Anjos
+              </p>
             </div>
           </div>
         </div>

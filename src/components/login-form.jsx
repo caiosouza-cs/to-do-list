@@ -12,12 +12,13 @@ import { Input } from '@/components/ui/input';
 import { GalleryVerticalEndIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 
 export function LoginForm({ className, ...props }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   async function handleSubmit(event) {
@@ -53,8 +54,15 @@ export function LoginForm({ className, ...props }) {
       }
 
       // console.log('Login realizado:', json);
-
-      navigate('/dashboard');
+      const tokenRecebido = json.token || json.access;
+      if (!tokenRecebido) {
+        throw new Error('Token não encontrado na resposta do servidor');
+      }
+      login({
+        token: tokenRecebido,
+        user: json.user || { username },
+      });
+      navigate('/dashboard', { replace: true });
 
       localStorage.setItem('token', json.token);
       localStorage.setItem('user', JSON.stringify(json.user));

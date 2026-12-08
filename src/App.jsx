@@ -11,34 +11,34 @@ function AppRoutes() {
   const { user } = useAuth();
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Header />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-
-        {!user ? (
-          <>
-            <Route path="login" element={<Login />} />
-            <Route path="register" element={<Register />} />
-          </>
-        ) : (
-          <>
-            <Route
-              path="login"
-              element={<Navigate to="/dashboard" replace />}
-            />
-            <Route
-              path="register"
-              element={<Navigate to="/dashboard" replace />}
-            />
-            <Route path="dashboard" element={<Dashboard />} />
-          </>
-        )}
-      </Routes>
-
+          {!user ? (
+            <>
+              <Route path="login" element={<Login />} />
+              <Route path="register" element={<Register />} />
+            </>
+          ) : (
+            <>
+              <Route
+                path="login"
+                element={<Navigate to="/dashboard" replace />}
+              />
+              <Route
+                path="register"
+                element={<Navigate to="/dashboard" replace />}
+              />
+              <Route path="dashboard" element={<Dashboard />} />
+            </>
+          )}
+        </Routes>
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

@@ -4,18 +4,31 @@ import '../css/header.css';
 import { Link } from 'react-router-dom';
 import { Button } from './ui/button';
 import { useAuth } from '@/contexts/AuthContext';
+import { House, LogIn, LogOut, UserRound, UserRoundPlus } from 'lucide-react';
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { Separator } from '@/components/ui/separator';
 
 const Header = () => {
   const { user, logout } = useAuth();
   return (
     <header>
       <div className="container header">
-        <TasklyLogo id="logo" iconSize={50} fontSize={35} />
+        <TasklyLogo id="logo" />
         <nav>
           <ul className="menu">
             <li>
               <Link to="/" className="links">
-                <span>Home</span>
+                <span className="flex items-center gap-1">
+                  <House size="20" />
+                  Home
+                </span>
               </Link>
             </li>
 
@@ -23,7 +36,10 @@ const Header = () => {
               <>
                 <li>
                   <Link to="login" className="links">
-                    <span>Login</span>
+                    <span className="flex items-center gap-1">
+                      <LogIn size="20" />
+                      Login
+                    </span>
                   </Link>
                 </li>
                 <li>
@@ -32,6 +48,7 @@ const Header = () => {
                     className="py-2 px-6 ml-5"
                     render={<a href="/register" />}
                   >
+                    <UserRoundPlus />
                     Cadastre-se
                   </Button>
                 </li>
@@ -40,21 +57,47 @@ const Header = () => {
               <>
                 <li>
                   <Link to="dashboard" className="links">
-                    Dashboard
+                    <sapan>Suas Tarefas</sapan>
                   </Link>
                 </li>
                 <li>
-                  <h1 className="links">Olá, {user.username}!</h1>
+                  <Popover>
+                    <PopoverTrigger
+                      render={
+                        <Button variant="outline" className="bg-green-100">
+                          <UserRound />
+                          {user.username}
+                        </Button>
+                      }
+                    ></PopoverTrigger>
+                    <PopoverContent>
+                      <PopoverHeader>
+                        <PopoverTitle className="flex items-center gap-2">
+                          <span className="text-lg text-gray-800">
+                            {user.username}
+                          </span>
+                          <Separator orientation="vertical" />
+                          <span className="text-sm text-gray-400">
+                            {user.email}
+                          </span>
+                        </PopoverTitle>
+                        <PopoverDescription>
+                          <Button
+                            variant="destructive"
+                            onClick={logout}
+                            className="w-full mt-5"
+                          >
+                            <LogOut />
+                            Sair
+                          </Button>
+                        </PopoverDescription>
+                      </PopoverHeader>
+                    </PopoverContent>
+                  </Popover>
                 </li>
-                <li>
-                  <Button
-                    variant="destructive"
-                    onClick={logout}
-                    className="ml-4"
-                  >
-                    Sair
-                  </Button>
-                </li>
+                {/* <li>
+           
+                </li> */}
               </>
             )}
           </ul>

@@ -1,5 +1,4 @@
 import { cn } from 'cn';
-
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -16,12 +15,18 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 
 export function SignupForm({ className, ...props }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+  const { login } = useAuth();
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -30,6 +35,8 @@ export function SignupForm({ className, ...props }) {
       alert('As senhas não coincidem!');
       return;
     }
+
+    setLoading(true);
 
     try {
       const response = await fetch(
@@ -49,29 +56,35 @@ export function SignupForm({ className, ...props }) {
 
       const json = await response.json();
 
-      console.log('Status:', response.status);
-      console.log('Resposta:', json);
-      console.log('URL final:', response.url);
-      console.log('Redirecionado:', response.redirected);
-
       if (!response.ok) {
-        throw new Error(
-          json.detail || json.message || 'Erro ao cadastrar usuário',
-        );
-      }
-      if (!response.ok) {
-        console.log('Detalhes da validação:', JSON.stringify(json, null, 2));
+        const mensagemErro =
+          json.detail ||
+          json.message ||
+          json.username?.[0] ||
+          json.email?.[0] ||
+          json.password?.[0] ||
+          'Erro ao cadastrar usuário';
 
-        throw new Error(JSON.stringify(json));
+        throw new Error(mensagemErro);
       }
 
-      alert('Cadastro realizado com sucesso!');
+      const tokenRecebido = json.token || json.access;
 
-      localStorage.setItem('token', json.token);
-      localStorage.setItem('user', JSON.stringify(json.user));
+      if (tokenRecebido) {
+        login({
+          token: tokenRecebido,
+          user: json.user || { username: name, email },
+        });
+        navigate('/dashboard', { replace: true });
+      } else {
+        alert('Cadastro realizado com sucesso! Faça login para continuar.');
+        navigate('/login', { replace: true });
+      }
     } catch (error) {
       console.error('Erro no cadastro:', error);
       alert(error.message);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -139,12 +152,16 @@ export function SignupForm({ className, ...props }) {
               </Field>
 
               <Field>
-                <Button type="submit" className="font-bold py-5">
-                  Criar Conta
+                <Button
+                  type="submit"
+                  className="font-bold py-5"
+                  disabled={loading}
+                >
+                  {loading ? 'Criando conta...' : 'Criar Conta'}
                 </Button>
 
                 <FieldDescription className="text-center">
-                  Já tem uma conta? <a href="/login">Login</a>
+                  Já tem uma conta? <Link to="/login">Login</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>
