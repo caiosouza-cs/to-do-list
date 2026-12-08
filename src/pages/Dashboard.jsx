@@ -14,6 +14,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { SquarePen, Trash } from 'lucide-react';
+import { Spinner } from '@/components/ui/spinner';
 
 const BASE_URL = 'https://todo-api-0hhb.onrender.com';
 const TASKS_URL = `${BASE_URL}/api/tasks/`;
@@ -256,6 +257,14 @@ const Dashboard = () => {
             <SquarePen />
           </Button>
         </div>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
+        <Spinner />
       </div>
     );
   }
