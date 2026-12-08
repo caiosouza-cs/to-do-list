@@ -46,7 +46,7 @@ const Header = () => {
                   <Button
                     size="lg"
                     className="py-2 px-6 ml-5"
-                    render={<a href="/register" />}
+                    render={<Link to="/register" />}
                   >
                     <UserRoundPlus />
                     Cadastre-se
