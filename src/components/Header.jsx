@@ -103,6 +103,7 @@ const Header = () => {
           </ul>
         </nav>
       </div>
+      <Separator />
     </header>
   );
 };
