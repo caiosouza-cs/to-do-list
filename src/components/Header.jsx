@@ -4,7 +4,14 @@ import '../css/header.css';
 import { Link } from 'react-router-dom';
 import { Button } from './ui/button';
 import { useAuth } from '@/contexts/AuthContext';
-import { House, LogIn, LogOut, UserRound, UserRoundPlus } from 'lucide-react';
+import {
+  House,
+  ListTodo,
+  LogIn,
+  LogOut,
+  UserRound,
+  UserRoundPlus,
+} from 'lucide-react';
 import {
   Popover,
   PopoverContent,
@@ -55,9 +62,13 @@ const Header = () => {
               </>
             ) : (
               <>
+                {' '}
                 <li>
                   <Link to="dashboard" className="links">
-                    <sapan>Suas Tarefas</sapan>
+                    <span className="flex items-center gap-1">
+                      <ListTodo />
+                      Suas tarefas
+                    </span>
                   </Link>
                 </li>
                 <li>

@@ -16,7 +16,7 @@ header {
 
 .menu {
   display: flex;
-  gap: 20px;
+  gap: 40px;
   list-style: none;
   align-items: center;
 }
@@ -37,6 +37,11 @@ a span:hover {
   border-bottom: 2px solid #36B227;
   color: #36B227;
 }
+
+a span {
+  border-bottom: 2px solid transparent;
+}
+
 
 #register {
   background-color: #39B42a;
