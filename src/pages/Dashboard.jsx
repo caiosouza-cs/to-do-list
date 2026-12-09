@@ -29,26 +29,18 @@ const Dashboard = () => {
   const [editDescricao, setEditDescricao] = useState('');
   const [editOpen, setEditOpen] = useState(false);
 
-  const [tarefas, setTarefas] = useState([]);
-  const [tarefasConcluidas, setTarefasConcluidas] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [todasTarefas, setTodasTarefas] = useState([]);
+  const [loadingInicial, setLoadingInicial] = useState(true);
+  const [salvando, setSalvando] = useState(false);
 
   const { token } = useAuth();
 
-  function sincronizarListas(atualizador) {
-    setTarefas((prevPendentes) => {
-      setTarefasConcluidas((prevConcluidas) => {
-        const todas = [...prevPendentes, ...prevConcluidas];
-        const proximaLista = atualizador(todas);
-        setTarefas(proximaLista.filter((item) => !item.done));
-        return proximaLista.filter((item) => Boolean(item.done));
-      });
-      return prevPendentes;
-    });
-  }
+  const tarefas = todasTarefas.filter((item) => !item.done);
+  const tarefasConcluidas = todasTarefas.filter((item) => Boolean(item.done));
 
   useEffect(() => {
     async function carregarTarefas() {
+      setLoadingInicial(true);
       try {
         const response = await fetch(TASKS_URL, {
           headers: {
@@ -63,21 +55,27 @@ const Dashboard = () => {
         }
 
         const lista = Array.isArray(json) ? json : json.results || [];
-        setTarefas(lista.filter((item) => !item.done));
-        setTarefasConcluidas(lista.filter((item) => Boolean(item.done)));
+        const unicas = Array.from(
+          new Map(lista.map((item) => [item.id, item])).values(),
+        );
+        setTodasTarefas(unicas);
       } catch (error) {
         console.error('Erro ao buscar tarefas:', error);
+      } finally {
+        setLoadingInicial(false);
       }
     }
 
     if (token) {
       carregarTarefas();
+    } else {
+      setLoadingInicial(false);
     }
   }, [token]);
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setLoading(true);
+    setSalvando(true);
 
     try {
       const response = await fetch(TASKS_URL, {
@@ -99,11 +97,10 @@ const Dashboard = () => {
         throw new Error(json.detail || 'Erro ao criar tarefa');
       }
 
-      if (json.done) {
-        setTarefasConcluidas((prev) => [json, ...prev]);
-      } else {
-        setTarefas((prev) => [json, ...prev]);
-      }
+      setTodasTarefas((prev) => [
+        json,
+        ...prev.filter((item) => item.id !== json.id),
+      ]);
 
       setTitulo('');
       setDescricao('');
@@ -112,7 +109,7 @@ const Dashboard = () => {
       console.error('Erro ao criar tarefa:', error);
       alert(error.message);
     } finally {
-      setLoading(false);
+      setSalvando(false);
     }
   }
 
@@ -127,7 +124,7 @@ const Dashboard = () => {
     event.preventDefault();
     if (!tarefaEditando) return;
 
-    setLoading(true);
+    setSalvando(true);
 
     try {
       const response = await fetch(`${TASKS_URL}${tarefaEditando.id}/`, {
@@ -148,8 +145,8 @@ const Dashboard = () => {
         throw new Error(json.detail || 'Erro ao atualizar tarefa');
       }
 
-      sincronizarListas((todas) =>
-        todas.map((item) => (item.id === tarefaEditando.id ? json : item)),
+      setTodasTarefas((prev) =>
+        prev.map((item) => (item.id === tarefaEditando.id ? json : item)),
       );
 
       setEditOpen(false);
@@ -158,7 +155,7 @@ const Dashboard = () => {
       console.error('Erro ao atualizar tarefa:', error);
       alert(error.message);
     } finally {
-      setLoading(false);
+      setSalvando(false);
     }
   }
 
@@ -181,8 +178,8 @@ const Dashboard = () => {
         throw new Error(json.detail || 'Erro ao atualizar tarefa');
       }
 
-      sincronizarListas((todas) =>
-        todas.map((item) => (item.id === tarefa.id ? json : item)),
+      setTodasTarefas((prev) =>
+        prev.map((item) => (item.id === tarefa.id ? json : item)),
       );
     } catch (error) {
       console.error('Erro ao atualizar tarefa:', error);
@@ -203,8 +200,7 @@ const Dashboard = () => {
         throw new Error('Erro ao excluir tarefa');
       }
 
-      setTarefas((prev) => prev.filter((item) => item.id !== id));
-      setTarefasConcluidas((prev) => prev.filter((item) => item.id !== id));
+      setTodasTarefas((prev) => prev.filter((item) => item.id !== id));
     } catch (error) {
       console.error('Erro ao excluir tarefa:', error);
       alert(error.message);
@@ -261,10 +257,13 @@ const Dashboard = () => {
     );
   }
 
-  if (loading) {
+  if (loadingInicial) {
     return (
-      <div className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
+      <div className="flex min-h-[50vh] w-full flex-col items-center justify-center gap-3">
         <Spinner />
+        <p className="text-sm text-muted-foreground">
+          Carregando tarefas... A API pode levar alguns segundos para iniciar.
+        </p>
       </div>
     );
   }
@@ -331,8 +330,8 @@ const Dashboard = () => {
                 <DialogClose
                   render={<Button variant="outline">Cancelar</Button>}
                 />
-                <Button type="submit" disabled={loading}>
-                  {loading ? 'Salvando...' : 'Adicionar tarefa'}
+                <Button type="submit" disabled={salvando}>
+                  {salvando ? 'Salvando...' : 'Adicionar tarefa'}
                 </Button>
               </DialogFooter>
             </form>
@@ -416,8 +415,8 @@ const Dashboard = () => {
               <DialogClose
                 render={<Button variant="outline">Cancelar</Button>}
               />
-              <Button type="submit" disabled={loading}>
-                {loading ? 'Atualizando...' : 'Salvar alterações'}
+              <Button type="submit" disabled={salvando}>
+                {salvando ? 'Atualizando...' : 'Salvar alterações'}
               </Button>
             </DialogFooter>
           </form>
